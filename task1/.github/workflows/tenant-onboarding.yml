@@ -1,0 +1,28 @@
+name: Tenant Onboarding
+
+on:
+  push:
+    paths:
+      - 'task1/tenants.yaml'
+
+jobs:
+  onboard-tenant:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        run: terraform init
+        working-directory: task1/terraform
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve
+        working-directory: task1/terraform
+
+      - name: Configure kubectl
+        uses: azure/setup-kubectl@v4

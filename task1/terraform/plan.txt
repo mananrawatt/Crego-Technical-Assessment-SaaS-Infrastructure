@@ -1,0 +1,78 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # module.acme_corp.postgresql_database.tenant_db[0m will be created
+[0m  [32m+[0m[0m resource "postgresql_database" "tenant_db" {
+      [32m+[0m[0m allow_connections      = true
+      [32m+[0m[0m alter_object_ownership = false
+      [32m+[0m[0m connection_limit       = -1
+      [32m+[0m[0m encoding               = (known after apply)
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m is_template            = (known after apply)
+      [32m+[0m[0m lc_collate             = (known after apply)
+      [32m+[0m[0m lc_ctype               = (known after apply)
+      [32m+[0m[0m name                   = "acme_corp_db"
+      [32m+[0m[0m owner                  = (known after apply)
+      [32m+[0m[0m tablespace_name        = (known after apply)
+      [32m+[0m[0m template               = (known after apply)
+    }
+
+[1m  # module.acme_corp.postgresql_grant.tenant_access[0m will be created
+[0m  [32m+[0m[0m resource "postgresql_grant" "tenant_access" {
+      [32m+[0m[0m database          = "acme_corp_db"
+      [32m+[0m[0m id                = (known after apply)
+      [32m+[0m[0m object_type       = "database"
+      [32m+[0m[0m privileges        = [
+          [32m+[0m[0m "CONNECT",
+        ]
+      [32m+[0m[0m role              = "acme_corp_user"
+      [32m+[0m[0m with_grant_option = false
+    }
+
+[1m  # module.acme_corp.postgresql_role.tenant_user[0m will be created
+[0m  [32m+[0m[0m resource "postgresql_role" "tenant_user" {
+      [32m+[0m[0m bypass_row_level_security = false
+      [32m+[0m[0m connection_limit          = -1
+      [32m+[0m[0m create_database           = false
+      [32m+[0m[0m create_role               = false
+      [32m+[0m[0m encrypted_password        = true
+      [32m+[0m[0m id                        = (known after apply)
+      [32m+[0m[0m inherit                   = true
+      [32m+[0m[0m login                     = true
+      [32m+[0m[0m name                      = "acme_corp_user"
+      [32m+[0m[0m password                  = (sensitive value)
+      [32m+[0m[0m password_wo               = (write-only attribute)
+      [32m+[0m[0m replication               = false
+      [32m+[0m[0m skip_drop_role            = false
+      [32m+[0m[0m skip_reassign_owned       = false
+      [32m+[0m[0m superuser                 = false
+      [32m+[0m[0m valid_until               = "infinity"
+    }
+
+[1m  # module.acme_corp.random_password.db_password[0m will be created
+[0m  [32m+[0m[0m resource "random_password" "db_password" {
+      [32m+[0m[0m bcrypt_hash = (sensitive value)
+      [32m+[0m[0m id          = (known after apply)
+      [32m+[0m[0m length      = 16
+      [32m+[0m[0m lower       = true
+      [32m+[0m[0m min_lower   = 0
+      [32m+[0m[0m min_numeric = 0
+      [32m+[0m[0m min_special = 0
+      [32m+[0m[0m min_upper   = 0
+      [32m+[0m[0m number      = true
+      [32m+[0m[0m numeric     = true
+      [32m+[0m[0m result      = (sensitive value)
+      [32m+[0m[0m special     = true
+      [32m+[0m[0m upper       = true
+    }
+
+[1mPlan:[0m [0m4 to add, 0 to change, 0 to destroy.
+[90m
+─────────────────────────────────────────────────────────────────────────────[0m
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
